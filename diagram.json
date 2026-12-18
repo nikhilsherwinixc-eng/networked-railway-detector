@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Nikhil Sherwin IX C",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 46.34,
+      "left": 138.1,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -94.5, "left": 91.9, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -32.2,
+      "left": -76.8,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:TRIG", "esp:5", "green", [ "v76.8", "h-115.6", "v153.6", "h105.6" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "green", [ "v96", "h133.6", "v134.4", "h-124.8" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v86.4", "h-49.2" ] ],
+    [ "btn1:1.l", "esp:4", "green", [ "h-28.8", "v96" ] ],
+    [ "ultrasonic1:VCC", "esp:VN", "red", [ "v57.6", "h57.6" ] ],
+    [ "btn1:1.r", "esp:GND.3", "green", [ "v278.4", "h211.4" ] ],
+    [ "btn1:2.l", "esp:GND.3", "green", [ "h0", "v269", "h288" ] ],
+    [ "btn1:2.r", "esp:GND.3", "green", [ "h-19", "v278.6", "h240" ] ]
+  ],
+  "dependencies": {}
+}
